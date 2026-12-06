@@ -1498,3 +1498,9 @@ code {
   justify-content: space-between;
   align-items: center;
 }
+
+/* Move macOS dock navbar to top of screen */
+.mac-dock-bottom {
+  top: 14px !important;
+  bottom: auto !important;
+}
