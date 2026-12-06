@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: 'Why does the first API request take ~30 seconds?',
-    a: 'The backend is hosted on Render Free tier, which spins down after inactivity. Once awake, inference via LiteRT (~24 MiB) responds in under a second.',
+    a: 'The backend is hosted on Render Free tier, which spins down after inactivity. The first request can take about a minute while it wakes; once awake, inference via LiteRT (~24 MiB) responds in under a second.',
   },
   {
     q: 'Are my uploaded photos or webcam frames stored?',
@@ -42,9 +42,38 @@ export default function App() {
   );
 
   useEffect(() => {
-    fetch(`${API_BASE}/health`)
-      .then((res) => setApiStatus(res.ok ? 'online' : 'offline'))
-      .catch(() => setApiStatus('offline'));
+    let cancelled = false;
+    let controller: AbortController | undefined;
+    let requestTimeout: number | undefined;
+
+    const checkAPI = async () => {
+      for (let attempt = 0; attempt < 7; attempt += 1) {
+        if (cancelled) return;
+
+        controller = new AbortController();
+        requestTimeout = window.setTimeout(() => controller?.abort(), 10_000);
+        try {
+          const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
+          if (!res.ok) throw new Error(`API health check failed (${res.status})`);
+          if (!cancelled) setApiStatus('online');
+          return;
+        } catch {
+          if (attempt === 6) break;
+          await new Promise((resolve) => window.setTimeout(resolve, 5_000));
+        } finally {
+          if (requestTimeout !== undefined) window.clearTimeout(requestTimeout);
+        }
+      }
+
+      if (!cancelled) setApiStatus('offline');
+    };
+
+    void checkAPI();
+    return () => {
+      cancelled = true;
+      controller?.abort();
+      if (requestTimeout !== undefined) window.clearTimeout(requestTimeout);
+    };
   }, []);
 
   useEffect(() => {

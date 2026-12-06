@@ -329,7 +329,7 @@ export const LiveStudio: React.FC = () => {
           {!result && !videoFrames && !error && (
             <div className="output-placeholder">
               <p>Upload an image, capture a webcam frame, or analyze a video to inspect live predictions.</p>
-              <p className="caption-sm">Render Free tier may take ~30s to wake on first request.</p>
+              <p className="caption-sm">Render Free tier may take about a minute to wake on the first request.</p>
             </div>
           )}
 
