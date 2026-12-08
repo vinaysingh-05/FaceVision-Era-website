@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { LiveStudio } from './components/LiveStudio';
+import { HelpWidget } from './components/HelpWidget';
 import { TECHNICAL_DOCS, LEGAL_DOCS, DocSection } from './data/docs';
 
 const API_BASE = '/api';
@@ -731,6 +732,7 @@ export default function App() {
           </div>
         </div>
       )}
+      <HelpWidget />
     </div>
   );
 }
