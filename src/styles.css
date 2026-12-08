@@ -1538,3 +1538,9 @@ code {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+/* Crop out bottom-right video watermark */
+.hero-wrapper .hero-bg-video {
+  transform: scale(1.12);
+  transform-origin: center center;
+}
