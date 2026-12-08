@@ -1,9 +1,10 @@
 import React, { useRef, useState } from 'react';
 
+const ENV_API = import.meta.env.VITE_API_URL || 'https://facevision-ai-17wp.onrender.com';
 const API_BASE =
   window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? '/api'
-    : 'https://facevision-ai-17wp.onrender.com';
+    : ENV_API;
 
 type TabMode = 'image' | 'webcam' | 'video';
 

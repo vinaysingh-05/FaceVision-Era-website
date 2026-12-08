@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { LiveStudio } from './components/LiveStudio';
 import { TECHNICAL_DOCS, LEGAL_DOCS, DocSection } from './data/docs';
 
+const ENV_API = import.meta.env.VITE_API_URL || 'https://facevision-ai-17wp.onrender.com';
 const API_BASE =
   window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? '/api'
-    : 'https://facevision-ai-17wp.onrender.com';
+    : ENV_API;
 
 const FAQS = [
   {
@@ -202,31 +203,37 @@ export default function App() {
 
               <div className="logo-strip reveal">
                 <p className="logo-strip-label">Powered by industry-standard AI</p>
-                <div className="logo-row">
-                  <span className="tech-logo tf">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF6F00"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3z"/></svg>
-                    TensorFlow
-                  </span>
-                  <span className="tech-logo rn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" strokeWidth="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                    ResNet50
-                  </span>
-                  <span className="tech-logo fa">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#009688"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-                    FastAPI
-                  </span>
-                  <span className="tech-logo cv">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2.2"><circle cx="12" cy="7" r="3.5" stroke="#EF4444"/><circle cx="7" cy="16" r="3.5" stroke="#22C55E"/><circle cx="17" cy="16" r="3.5" stroke="#3B82F6"/></svg>
-                    OpenCV
-                  </span>
-                  <span className="tech-logo lt">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4285F4" strokeWidth="2.2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
-                    LiteRT
-                  </span>
-                  <span className="tech-logo hf">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD21E" stroke="#141414" strokeWidth="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 14s1.5 2 4 2 4-2 4-2"/></svg>
-                    Hugging Face
-                  </span>
+                <div className="logo-marquee">
+                  <div className="logo-marquee-track">
+                    {[0, 1].map((dup) => (
+                      <div key={dup} className="logo-row" aria-hidden={dup === 1}>
+                        <span className="tech-logo tf">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF6F00"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3z"/></svg>
+                          TensorFlow
+                        </span>
+                        <span className="tech-logo rn">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366F1" strokeWidth="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                          ResNet50
+                        </span>
+                        <span className="tech-logo fa">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#009688"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                          FastAPI
+                        </span>
+                        <span className="tech-logo cv">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" strokeWidth="2.2"><circle cx="12" cy="7" r="3.5" stroke="#EF4444"/><circle cx="7" cy="16" r="3.5" stroke="#22C55E"/><circle cx="17" cy="16" r="3.5" stroke="#3B82F6"/></svg>
+                          OpenCV
+                        </span>
+                        <span className="tech-logo lt">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4285F4" strokeWidth="2.2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+                          LiteRT
+                        </span>
+                        <span className="tech-logo hf">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD21E" stroke="#141414" strokeWidth="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+                          Hugging Face
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
