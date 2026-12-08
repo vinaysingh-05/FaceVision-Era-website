@@ -2,11 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { LiveStudio } from './components/LiveStudio';
 import { TECHNICAL_DOCS, LEGAL_DOCS, DocSection } from './data/docs';
 
-const ENV_API = import.meta.env.VITE_API_URL || 'https://facevision-ai-17wp.onrender.com';
-const API_BASE =
-  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-    ? '/api'
-    : ENV_API;
+const API_BASE = '/api';
 
 const FAQS = [
   {

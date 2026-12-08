@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://facevision-ai-17wp.onrender.com/$1"
+    }
+  ]
+}
